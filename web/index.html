@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分片查询实验台 · Shard Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/aegean.css">
+  <link rel="stylesheet" href="/static/gallery.css">
+</head>
+<body>
+<section class="exhibit" id="query">
+<nav class="museum-nav" aria-label="工作区"><a class="wordmark" href="#query">Shard Lab</a><a href="#query">查询</a><a href="#cluster">分片</a><button id="btn-open-exp">实验</button></nav>
+<header class="exhibit-heading"><div><h1>跨分片查询</h1><i lang="fr">Requête inter-fragments</i></div>
+<button type="button" class="mineral" id="run-query"><span>▸　运行查询</span></button></header>
+<div class="sky"><canvas id="starlight" aria-hidden="true"></canvas><svg id="flight" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="分片连接状态与查询示意轨迹"></svg></div>
+<div class="label-strip"><div class="title-ink"><h2 id="art-title">查询路由</h2><i id="art-fr" lang="fr">Routage de requête</i></div>
+<div class="art-notes"><p id="art-note">运行查询，由代价模型选择连接策略。</p><i id="art-caption" lang="fr">Sélection du plan de jointure.</i></div>
+<div class="art-status" aria-live="polite"><strong id="art-status">集群连接中</strong><span id="art-oracle">SQLite · 待校验</span></div></div>
+<button id="btn-open-sql" class="sql-ribbon"><code id="sql-equivalent"></code><span>参数与结果 ↗</span></button>
+</section>
+<main id="cluster"><header class="heading"><div><h2>分片管理</h2><i lang="fr">Les fragments</i></div><nav aria-label="分片管理导航"><button id="cluster-archive">实验档案 ↗</button><a href="#query">返回查询 ↑</a></nav></header>
+<div class="hud-center-stat">
+      <div class="stat-pill">
+        <span class="k">会话时长</span>
+        <span class="v mono" id="met-clock">T+00:00:00</span>
+      </div>
+      <div class="stat-pill">
+        <span class="k">在线分片</span>
+        <span class="v mono" id="stat-shards">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="k">路由版本</span>
+        <span class="v mono" id="stat-epoch">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="k">累计 RPC</span>
+        <span class="v mono" id="stat-rpcs">—</span>
+      </div>
+      <div class="stat-pill" id="stat-qa-pill">
+        <span class="k">已通过的实验</span>
+        <span class="v mono" id="stat-qa">—</span>
+      </div>
+    </div>
+
+<div class="workspace"><section class="panel"><div class="section-head"><div><h2>分片数据分布</h2><i class="translation" lang="fr">Répartition des données</i></div><button id="btn-reset-cluster">重置集群</button></div><div class="legend"><span>订单行数</span><span>用户行数</span></div><div id="nodes"></div><p class="figure-note">各行使用同一比例尺。选择分片可查看两张表的行数与进程状态。</p></section>
+  <aside class="hud-left-card" id="telemetry-card">
+    <div class="card-kicker">
+      <span id="card-mode-tag">查询观测</span>
+      <span class="mono" id="card-oracle-badge">等待执行</span>
+    </div>
+    <h2 id="card-headline">等待第一条查询</h2>
+    <p id="card-desc">选择连接策略后，可在这里比较跨分片传输量、耗时和 SQLite 校验结果。</p>
+    <div class="card-metrics" id="card-metrics"></div>
+    <button type="button" id="result-workbench">查看参数与查询明细 ↗</button>
+    
+  </aside>
+
+  </div>
+
+  <aside class="sat-inspector hidden" id="sat-inspector">
+    <div class="insp-head">
+      <div>
+        <div class="mono insp-id" id="insp-id">分片 00</div>
+        <div class="insp-state" id="insp-state">在线</div>
+      </div>
+      <button aria-label="关闭" class="icon-close" id="btn-close-insp">×</button>
+    </div>
+    <div class="insp-rows" id="insp-rows"></div>
+    <div class="insp-actions" id="insp-actions"></div>
+  </aside>
+
+
+  <section class="panel controls"><h2>实验操作</h2><i class="translation" lang="fr">Protocoles expérimentaux</i><div class="hud-dock">
+    <div class="dock-group">
+      <span class="dock-lbl">跨分片 JOIN</span>
+      <button class="dock-btn" data-action="join-colocated">本地化 JOIN</button>
+      <button class="dock-btn" data-action="join-broadcast">广播 JOIN</button>
+      <button class="dock-btn" data-action="join-repartition">重分区 JOIN</button>
+      <button class="dock-btn accent" data-action="join-auto">按代价选择策略</button>
+    </div>
+
+    <div class="dock-sep"></div>
+
+    <div class="dock-group">
+      <span class="dock-lbl">索引与聚合</span>
+      <button class="dock-btn" data-action="agg">两阶段聚合</button>
+      <button class="dock-btn" data-action="gsi">GSI 定向回表</button>
+    </div>
+
+    <div class="dock-sep"></div>
+
+    <div class="dock-group">
+      <span class="dock-lbl">热点负载</span>
+      <button class="dock-btn danger" data-action="hotspot-raw">注入 80% 热点写入</button>
+      <button class="dock-btn ok" data-action="hotspot-salt">按盐值分流</button>
+    </div>
+
+    <div class="dock-sep"></div>
+
+    <div class="dock-group">
+      <span class="dock-lbl">在线伸缩</span>
+      <button class="dock-btn" data-action="scale-out">+ 增加分片</button>
+      <button class="dock-btn" data-action="scale-in">− 减少分片</button>
+    </div>
+  </div></section><section class="panel activity"><h2>运行日志</h2><i class="translation" lang="fr">Journal de session</i><div id="mini-log"></div></section></main>
+
+  <!-- 右侧滑出抽屉 A：自定义 SQL / GSI / 路由探测与结果明细 -->
+  <section class="drawer hidden" id="drawer-sql" aria-labelledby="sql-heading">
+    <div class="drawer-head">
+      <div><h3 id="sql-heading">查询工作台</h3><i class="translation" lang="fr">Atelier des requêtes</i></div>
+      <button aria-label="关闭" class="icon-close" data-close="drawer-sql">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-block">
+        <div class="block-title">自定义跨分片 JOIN</div>
+        <div class="form-row">
+          <label>分布布局
+            <select id="join-layout">
+              <option value="non_colocated" selected>非共置 · 订单按 order_id，用户按范围</option>
+              <option value="colocated">共置 · 两表按 user_id 哈希</option>
+            </select>
+          </label>
+          <label>执行策略
+            <select id="join-strategy">
+              <option value="auto" selected>代价模型自动选择</option>
+              <option value="colocated">本地化</option>
+              <option value="broadcast">广播</option>
+              <option value="repartition">重分区</option>
+            </select>
+          </label>
+          <label>订单状态
+            <select id="join-status">
+              <option value="PAID" selected>PAID</option>
+              <option value="PENDING">PENDING</option>
+              <option value="ALL">全部</option>
+            </select>
+          </label>
+          <label>最小金额
+            <input type="number" id="join-min-amount" value="0" min="0" max="500" step="50" />
+          </label>
+          <label>用户等级 &ge;
+            <select id="join-min-tier">
+              <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+          </label>
+          <button class="glass-btn solid" id="btn-drawer-join">执行并校验</button>
+        </div>
+      </div>
+
+      <div class="drawer-block">
+        <div class="block-title">两阶段聚合</div>
+        <form class="form-row" id="aggregate-form">
+          <label>订单状态<select id="agg-status"><option>PAID</option><option>PENDING</option><option value="ALL">全部</option></select></label>
+          <label>最小金额<input id="agg-min-amount" type="number" min="0" step="any" value="100" required></label>
+          <label>汇总方式<select id="agg-group"><option value="region">按地区分组</option><option value="">全表汇总</option></select></label>
+          <button class="glass-btn" type="submit">执行聚合并校验</button>
+        </form>
+      </div>
+      <div class="drawer-block">
+        <div class="block-title">索引检索与路由定位</div>
+        <div class="form-row">
+          <label>GSI user_id (1~800)
+            <input type="number" id="gsi-user-id" value="42" min="1" max="800" />
+          </label>
+          <button class="glass-btn" id="btn-drawer-gsi">按索引查询</button>
+          <label>路由测试键
+            <input type="text" id="router-key" value="user_1001" />
+          </label>
+          <button class="glass-btn" id="btn-drawer-route">定位分片</button>
+        </div>
+      </div>
+
+      <div class="drawer-block">
+        <div class="block-title">查询明细与结果样本</div>
+        <div id="drawer-detail-out" class="detail-out">执行 JOIN 可查看候选策略的传输代价与结果样本；聚合和索引检索会列出各自的结果。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧滑出抽屉 B：7 组自动化实验与 Evidence 证据档案 -->
+  <section class="drawer wide hidden" id="drawer-exp" aria-labelledby="archive-heading">
+    <div class="drawer-head">
+      <div>
+        <h3 id="archive-heading">实验档案</h3><i class="translation" lang="fr">Archives des expériences</i>
+        <div class="muted" id="exp-meta-line">加载中...</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="glass-btn solid" id="btn-run-all-exps">复现全部实验</button>
+        <button aria-label="关闭" class="icon-close" data-close="drawer-exp">×</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="exp-list"></div>
+  </section>
+
+  <div id="img-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="实验图版">
+    <button type="button" class="plate-close" aria-label="关闭图版">关闭图版 ×</button>
+    <img id="img-modal-src" src="" alt="图表放大预览" />
+  </div>
+
+  <script src="/static/starlight.js"></script>
+  <script src="/static/exhibit.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

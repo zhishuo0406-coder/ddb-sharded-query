@@ -1,0 +1,64 @@
+:root{--limestone:#f3e8d8;--umber:#33291f;--rule:#af977c;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif}
+html{scroll-behavior:smooth}
+body{background:#f1e7d8;color:var(--umber)}
+.exhibit{min-height:670px;height:100svh;max-height:1200px;padding:0 4vw 2.3vh;display:grid;grid-template-rows:auto auto minmax(210px,1fr) auto auto;gap:1.5vh;background:#e9dbc5 url("/static/aegean.png") center center/100% 100% no-repeat;font-family:var(--serif);color:#302418}
+.museum-nav{display:flex;align-items:center;gap:clamp(18px,3vw,50px);min-height:58px;border-bottom:1px solid #86756255}
+.museum-nav a,.museum-nav button,.heading a{color:inherit;text-decoration:none;background:none;border:0;padding:4px 0;font:500 17px var(--serif)}
+.museum-nav .wordmark{font-size:clamp(24px,2.2vw,36px);padding-right:2.2vw;border-right:1px solid #917c6655;line-height:1}
+.museum-nav a:nth-child(2){border-bottom:2px solid #55412c}
+.exhibit-heading{display:flex;align-items:center;justify-content:space-between;padding:1.4vh 1.8vw}
+.exhibit-heading h1,.title-ink h2{font:500 clamp(34px,4.2vw,69px)/1.16 var(--serif);margin:0;letter-spacing:.035em}
+.exhibit-heading i,.title-ink i{font:italic clamp(19px,2.25vw,37px)/1.25 Georgia,var(--serif)}
+button.mineral{position:relative;isolation:isolate;border:0;border-radius:0;padding:18px 37px;min-width:158px;background:conic-gradient(from 13deg at 18% 18%,#507da5 0 15%,#263956 15% 41%,#768da0 41% 43%,#20384f 43% 68%,#97b4c2 68% 82%,#435877 82%);color:#fff5db;clip-path:polygon(10% 0,87% 3%,100% 26%,98% 76%,89% 100%,7% 95%,0 73%,2% 24%);font:500 clamp(17px,1.45vw,23px) var(--serif);transition:filter .2s,transform .2s}
+.mineral:before{content:"";position:absolute;inset:3px 5px 5px;z-index:-1;clip-path:polygon(9% 0,87% 4%,100% 23%,98% 79%,89% 100%,7% 94%,0 71%,2% 23%);background:linear-gradient(148deg,transparent 22%,#c3aa7366 22.4%,transparent 23%),linear-gradient(34deg,#172838 24%,#233b54 24.2% 58%,#385672 58.4% 73%,#284358 73.2%)}
+.mineral:hover,.mineral:focus-visible{filter:brightness(1.3)}.mineral:active{transform:translateY(2px)}.mineral:disabled{cursor:progress;filter:saturate(.5)}
+.sky{position:relative;min-height:0}#flight{width:100%;height:100%;display:block;overflow:visible}
+#flight path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}#flight text{fill:#302317;stroke:#f6e9cf;stroke-width:2.8;paint-order:stroke;font:italic 17px Georgia}
+#flight .live>circle:first-of-type{fill:#965437;stroke:#f4ddbc}#flight .offline{opacity:.4}#flight .offline path{stroke-dasharray:3 6}#flight .packet{opacity:0;filter:drop-shadow(0 0 3px #ffc7bb)}
+.exhibit[data-phase=running] #flight .live .packet{opacity:1}
+.exhibit[data-phase=done] #flight .receiver{animation:arrival 1.5s ease-out}
+#flight .receiver{fill:#e8ad7c;stroke:#fff1dd}
+@keyframes arrival{0%{r:10;filter:drop-shadow(0 0 9px white)}100%{r:3.8}}
+.label-strip{display:grid;grid-template-columns:minmax(200px,.95fr) minmax(260px,1.5fr) minmax(160px,.75fr);align-items:center;margin:0 1.8vw;padding:1.8vh 0 3vh;gap:2.5vw}
+.title-ink{color:#733719;background:linear-gradient(100deg,#a74d15,#6c301d 48%,#44253c 88%);background-clip:text;-webkit-text-fill-color:transparent}.title-ink h2{font-size:clamp(31px,3.5vw,55px)}
+.art-notes,.art-status{border-left:1px solid #90755880;padding-left:2.3vw}.art-notes p{font:500 clamp(15px,1.35vw,22px)/1.55 var(--serif);margin:0 0 4px}.art-notes i{font:italic clamp(14px,1.2vw,20px) Georgia}.art-status{display:grid;gap:5px;font-size:clamp(16px,1.45vw,24px)}.art-status span{font:14px Georgia,var(--serif)}
+button.sql-ribbon{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:#fff8edbd;border:1px solid #bda68a;border-radius:3px;padding:11px 18px;color:#222e43}.sql-ribbon code{font:13px/1.5 Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sql-ribbon span{white-space:nowrap;color:#5c422b}
+main#cluster{scroll-margin:14px}.heading h2{font:500 32px var(--serif);margin:0}.heading i{color:#79634e}.panel,.hud-left-card,.hud-center-stat,.drawer,.sat-inspector{background:#fffaf1;color:#33291f;border-color:#cab89e}.hud-left-card{background:#efe3d1}.track i{background:#344968}.track b{background:#ae6844}.legend span:before{background:#344968}.legend span+span:before{background:#ae6844}.drawer .drawer-block,.drawer .exp-card,.drawer .detail-out,.drawer .drawer-head{background:#f8f2e8}.dock-btn.accent,button.solid{background:#304760}
+@media(max-width:720px){.exhibit{height:auto;min-height:100svh;grid-template-rows:auto auto minmax(220px,34vh) auto auto;padding:0 4vw 18px;background-size:cover}.museum-nav{gap:22px}.exhibit-heading{padding:12px 0}.exhibit-heading h1{font-size:32px}.exhibit-heading i{font-size:18px}button.mineral{padding:14px 18px;min-width:112px}.label-strip{grid-template-columns:1fr auto;gap:12px;padding:12px 0;background:#f6ebd9eb;margin:0}.art-notes{grid-row:2;grid-column:1/-1;border:0;padding:0 9px}.art-status{padding-left:10px;padding-right:8px}.title-ink{padding-left:8px}.exhibit-heading>div,.museum-nav{background:linear-gradient(90deg,#f6e7cbd9,transparent)}#flight text{font-size:23px}.sql-ribbon code{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#flight .packet{visibility:hidden}.exhibit[data-phase=done] #flight .receiver{animation:none}}
+#starlight,#flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flight .live path{opacity:.14}
+#flight .live circle:not(:first-of-type){opacity:0}
+#flight .receiver{r:2.8}
+/* An inset specimen edge serves as the touch point on the gallery label. */
+button.mineral {
+  clip-path:polygon(0 5px,5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%);
+  background:rgba(20,27,34,.88);
+  color:#e5e4df;
+  border:1px solid #768087;
+  padding:12px 20px 12px 29px;
+  min-width:132px;
+  font:500 17px var(--serif);
+  text-shadow:none;
+}
+button.mineral::before {
+  content:"";inset:3px auto 3px 2px;width:8px;clip-path:none;
+  background:#34414b url("/static/labradorite.webp") 18% 50%/auto 115% no-repeat;
+}
+button.mineral:hover,button.mineral:focus-visible{background:#273139;filter:none;border-color:#b8bcc0}
+button.mineral:focus-visible{outline:2px solid white;outline-offset:-4px}
+#flight .receiver{fill:#b4b6b7;stroke:#dddcd7}
+@keyframes arrival{0%{r:4.8}100%{r:2.8}}
+
+/* Labels follow each physical shard; the optical field opens to the right. */
+#flight path,#flight .receiver,#flight circle:not(:first-of-type){display:none}
+.sky{overflow:hidden}
+/* A broad skylight crosses the plaster, then continues into the indigo field. */
+.exhibit {
+  background-image:linear-gradient(32deg,transparent 64%,rgba(255,247,230,.18) 70%,transparent 77%),
+    linear-gradient(110deg,rgba(255,245,229,.3),transparent 43%),
+    url("/static/aegean.png");
+}
+/* Fade only the last sliver of the open field, leaving bead cores crisp. */
+.sky #starlight{mask-image:linear-gradient(to right,#000 0%,#000 97%,transparent 100%)}
+#flight .live>circle{visibility:hidden}
