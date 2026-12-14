@@ -1,0 +1,8 @@
+[exp06_gsi] 2026-12-10T20:46:07+08:00
+判定结果: PASS
+1) 40 次非分片键查询 (WHERE user_id=? AND status='PAID', 主表按 order_id 分片, 40,000 行):
+   - SQLite 逐行对拍: PASS (40/40 全等)
+   - 平均扫描行数: 无 GSI = 40000.0 行 -> 有 GSI = 4.60 行 (扫描量减少 99.99%)
+   - 平均查询耗时: 无 GSI = 19.36 ms -> 有 GSI = 33.94 ms (提速 0.57x, 平均仅回表 2.73 个数据分片)
+2) 同步增删改维护验证 (INSERT=3 RPC, UPDATE索引列=4 RPC, DELETE=2 RPC): SQLite 对拍=PASS
+3) 破坏边界（强杀索引分片 Shard 1）: 拒绝返回伪空结果=PASS

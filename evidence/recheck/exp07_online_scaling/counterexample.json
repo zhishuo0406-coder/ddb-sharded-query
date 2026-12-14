@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-10T21:57:49+08:00",
+  "command": "python tests/check_backfill_counterexample.py",
+  "change_in_temp_copy": "if ver is not None and ver < cur_ver: -> if False:",
+  "observation": {
+    "key": "overlap_3",
+    "old_shard": 2,
+    "target_shard": 3,
+    "snapshot_version": 1,
+    "snapshot_value": "before",
+    "write": {
+      "ok": true,
+      "version": 2,
+      "dual_written": true
+    },
+    "skipped_stale": 0,
+    "observed_value": "before",
+    "observed_version": 1,
+    "physical_copies": 1,
+    "passed": false
+  },
+  "counterexample_detected": true
+}

@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "exp_id": "exp07_online_scaling",
+    "timestamp": "2026-12-10T21:55:24+08:00",
+    "command": "python run.py --demo --evidence-dir evidence/recheck",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "coordinator_loss_before_retirement": {
+      "cutover_epoch": 2,
+      "shards_responding": 4,
+      "logical_keys": 128,
+      "target_values_matched": 128,
+      "physical_copies": 159,
+      "old_shard_keys": 31,
+      "coordinator_exitcode": -15,
+      "boundary_observed": true
+    },
+    "delayed_backfill": {
+      "key": "overlap_3",
+      "old_shard": 2,
+      "target_shard": 3,
+      "snapshot_version": 1,
+      "snapshot_value": "before",
+      "write": {
+        "ok": true,
+        "version": 2,
+        "dual_written": true
+      },
+      "skipped_stale": 1,
+      "observed_value": "after",
+      "observed_version": 2,
+      "physical_copies": 1,
+      "passed": true
+    },
+    "initial_keys": 3000,
+    "initial_shard_counts": [
+      1032,
+      966,
+      1002
+    ],
+    "scale_out_3_to_4": {
+      "action": "scale_out",
+      "transition": "3->4",
+      "strategy": "consistent_hash",
+      "new_epoch": 2,
+      "added_shard_id": 3,
+      "removed_shard_id": null,
+      "backfill_migrated_keys": 775,
+      "stale_backfill_protected_count": 0,
+      "concurrent_dual_writes": 3,
+      "gc_removed_stale_keys": 775,
+      "cutover_pause_ms": 1.288,
+      "total_elapsed_ms": 760.62,
+      "post_shard_key_counts": [
+        777,
+        725,
+        733,
+        775
+      ]
+    },
+    "scale_in_4_to_3": {
+      "action": "scale_in",
+      "transition": "4->3",
+      "strategy": "consistent_hash",
+      "new_epoch": 3,
+      "added_shard_id": null,
+      "removed_shard_id": 3,
+      "backfill_migrated_keys": 775,
+      "stale_backfill_protected_count": 0,
+      "concurrent_dual_writes": 2,
+      "gc_removed_stale_keys": 775,
+      "cutover_pause_ms": 0.005,
+      "total_elapsed_ms": 105.88,
+      "post_shard_key_counts": [
+        1034,
+        971,
+        1008
+      ]
+    },
+    "concurrent_client_metrics": {
+      "reads_ok": 30,
+      "reads_failed": 0,
+      "writes_ok": 54,
+      "writes_failed": 0,
+      "updates_existing": 40,
+      "inserts_new": 14,
+      "read_stale_errors": 0
+    },
+    "integrity_verification": {
+      "final_expected_keys": 3014,
+      "post_scale_out_mismatches": 0,
+      "post_scale_out_physical_keys": 3011,
+      "post_scale_out_no_orphan_duplicates": true,
+      "post_scale_in_mismatches": 0,
+      "post_scale_in_physical_keys": 3014,
+      "post_scale_in_no_orphan_duplicates": true,
+      "zero_client_errors": true
+    }
+  }
+}

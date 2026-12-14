@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "exp_id": "exp06_gsi",
+    "timestamp": "2026-12-10T20:46:07+08:00",
+    "command": "python run.py --demo",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "dataset": {
+      "orders_rows": 40000,
+      "distinct_users": 8000,
+      "num_shards": 4
+    },
+    "gsi_partition_counts": {
+      "0": 10115,
+      "1": 10022,
+      "2": 10000,
+      "3": 9863
+    },
+    "query_benchmark": {
+      "num_queries": 40,
+      "all_matched_sqlite": true,
+      "full_scan_avg_rows": 40000,
+      "gsi_avg_scanned_rows": 4.6,
+      "scan_reduction_pct": 99.989,
+      "full_scan_avg_ms": 19.363,
+      "gsi_avg_ms": 33.939,
+      "latency_speedup_x": 0.57,
+      "avg_data_shards_touched_by_gsi": 2.73
+    },
+    "live_mutation_sync": {
+      "insert_rpcs": 3,
+      "update_index_col_rpcs": 4,
+      "delete_rpcs": 2,
+      "per_user_sqlite_checks": {
+        "42": true,
+        "99": true,
+        "4167": true
+      },
+      "all_consistent": true
+    },
+    "index_shard_fault": {
+      "killed_index_shard": 1,
+      "rejected_safely": true,
+      "error": "Shard 1 (http://127.0.0.1:52746/gsi/lookup) unavailable: <urlopen error timed out>"
+    }
+  }
+}

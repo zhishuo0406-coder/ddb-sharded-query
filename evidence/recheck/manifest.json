@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-10T21:56:33+08:00",
+  "command": "python run.py --demo --evidence-dir evidence/recheck",
+  "all_passed": true,
+  "experiments": [
+    {
+      "exp_id": "exp01_correctness",
+      "timestamp": "2026-12-10T21:54:41+08:00",
+      "passed": true,
+      "files": [
+        "exp01_correctness/chart_exp01_join_comparison.png",
+        "exp01_correctness/command.txt",
+        "exp01_correctness/raw_output.json",
+        "exp01_correctness/summary-view.png",
+        "exp01_correctness/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp02_reshard",
+      "timestamp": "2026-12-10T21:54:59+08:00",
+      "passed": true,
+      "files": [
+        "exp02_reshard/chart_exp02_reshard.png",
+        "exp02_reshard/command.txt",
+        "exp02_reshard/raw_output.json",
+        "exp02_reshard/summary-view.png",
+        "exp02_reshard/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp03_hotspot",
+      "timestamp": "2026-12-10T21:55:01+08:00",
+      "passed": true,
+      "files": [
+        "exp03_hotspot/chart_exp03_hotspot.png",
+        "exp03_hotspot/command.txt",
+        "exp03_hotspot/raw_output.json",
+        "exp03_hotspot/summary-view.png",
+        "exp03_hotspot/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp04_flip",
+      "timestamp": "2026-12-10T21:55:04+08:00",
+      "passed": true,
+      "files": [
+        "exp04_flip/chart_exp04_strategy_flip.png",
+        "exp04_flip/command.txt",
+        "exp04_flip/raw_output.json",
+        "exp04_flip/summary-view.png",
+        "exp04_flip/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp05_node_fail",
+      "timestamp": "2026-12-10T21:55:13+08:00",
+      "passed": true,
+      "files": [
+        "exp05_node_fail/command.txt",
+        "exp05_node_fail/raw_output.json",
+        "exp05_node_fail/summary-view.png",
+        "exp05_node_fail/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp06_gsi",
+      "timestamp": "2026-12-10T21:55:19+08:00",
+      "passed": true,
+      "files": [
+        "exp06_gsi/chart_exp06_gsi.png",
+        "exp06_gsi/command.txt",
+        "exp06_gsi/raw_output.json",
+        "exp06_gsi/summary-view.png",
+        "exp06_gsi/summary.txt"
+      ]
+    },
+    {
+      "exp_id": "exp07_online_scaling",
+      "timestamp": "2026-12-10T21:55:24+08:00",
+      "passed": true,
+      "files": [
+        "exp07_online_scaling/chart_exp07_online_scaling.png",
+        "exp07_online_scaling/command.txt",
+        "exp07_online_scaling/raw_output.json",
+        "exp07_online_scaling/summary-view.png",
+        "exp07_online_scaling/summary.txt",
+        "exp07_online_scaling/counterexample.json"
+      ]
+    }
+  ]
+}

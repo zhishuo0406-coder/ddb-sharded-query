@@ -1,0 +1,9 @@
+[exp05_node_fail] 2026-12-10T21:55:13+08:00
+判定结果: PASS
+1) 故障前全表聚合 SQLite 对拍: PASS ([{'cnt': 1600, 'total_amount': 409067.02}])
+2) 主动 kill Shard 2 进程后:
+   - 全表聚合拒绝返回残缺结果: PASS (Shard 2 (http://127.0.0.1:38001/table/partial_agg) unavailable: <urlopen error timed out>)
+   - 跨分片 JOIN 拒绝返回残缺结果: PASS (Shard 2 (http://127.0.0.1:38001/table/count) unavailable: <urlopen error timed out>)
+   - 健康分片点查 (user_id=1 -> Shard 1) 仍可用: PASS
+3) 重启 Shard 2 并重载数据后全表聚合恢复一致: PASS
+4) JOIN 全行对拍（故障前 / 重载后）：{'matched': True, 'dist_row_count': 1600, 'sqlite_row_count': 1600, 'diff': {}} / {'matched': True, 'dist_row_count': 1600, 'sqlite_row_count': 1600, 'diff': {}}

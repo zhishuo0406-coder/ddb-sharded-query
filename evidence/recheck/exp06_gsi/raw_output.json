@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "exp_id": "exp06_gsi",
+    "timestamp": "2026-12-10T21:55:19+08:00",
+    "command": "python run.py --demo --evidence-dir evidence/recheck",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "dataset": {
+      "orders_rows": 40000,
+      "distinct_users": 8000,
+      "num_shards": 4
+    },
+    "gsi_partition_counts": {
+      "0": 10115,
+      "1": 10022,
+      "2": 10000,
+      "3": 9863
+    },
+    "query_benchmark": {
+      "num_queries": 40,
+      "all_matched_sqlite": true,
+      "full_scan_avg_rows": 40000,
+      "gsi_avg_scanned_rows": 4.6,
+      "scan_reduction_pct": 99.989,
+      "full_scan_avg_ms": 16.349,
+      "gsi_avg_ms": 19.165,
+      "latency_speedup_x": 0.85,
+      "avg_data_shards_touched_by_gsi": 2.73,
+      "samples": [
+        {
+          "user_id": 10,
+          "scan_ms": 13.471,
+          "gsi_ms": 13.417,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 30,
+          "scan_ms": 12.171,
+          "gsi_ms": 16.452,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 50,
+          "scan_ms": 16.063,
+          "gsi_ms": 28.159,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 70,
+          "scan_ms": 13.89,
+          "gsi_ms": 17.404,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 90,
+          "scan_ms": 16.101,
+          "gsi_ms": 29.634,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 110,
+          "scan_ms": 16.282,
+          "gsi_ms": 3.434,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 130,
+          "scan_ms": 11.28,
+          "gsi_ms": 3.457,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 150,
+          "scan_ms": 16.623,
+          "gsi_ms": 5.168,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 170,
+          "scan_ms": 15.958,
+          "gsi_ms": 4.288,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 190,
+          "scan_ms": 17.275,
+          "gsi_ms": 4.265,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 210,
+          "scan_ms": 14.288,
+          "gsi_ms": 25.34,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 230,
+          "scan_ms": 16.871,
+          "gsi_ms": 25.255,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 250,
+          "scan_ms": 15.809,
+          "gsi_ms": 4.755,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 270,
+          "scan_ms": 15.118,
+          "gsi_ms": 24.604,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 290,
+          "scan_ms": 15.151,
+          "gsi_ms": 3.933,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 310,
+          "scan_ms": 14.846,
+          "gsi_ms": 20.041,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 330,
+          "scan_ms": 13.787,
+          "gsi_ms": 30.411,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 350,
+          "scan_ms": 21.084,
+          "gsi_ms": 37.657,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 370,
+          "scan_ms": 14.625,
+          "gsi_ms": 28.99,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 390,
+          "scan_ms": 11.924,
+          "gsi_ms": 4.706,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 410,
+          "scan_ms": 13.635,
+          "gsi_ms": 27.973,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 430,
+          "scan_ms": 13.027,
+          "gsi_ms": 17.276,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 450,
+          "scan_ms": 20.2,
+          "gsi_ms": 25.049,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 470,
+          "scan_ms": 37.657,
+          "gsi_ms": 3.565,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 490,
+          "scan_ms": 15.198,
+          "gsi_ms": 4.06,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 510,
+          "scan_ms": 31.989,
+          "gsi_ms": 21.041,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 530,
+          "scan_ms": 14.649,
+          "gsi_ms": 4.431,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 550,
+          "scan_ms": 16.477,
+          "gsi_ms": 4.372,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 570,
+          "scan_ms": 15.183,
+          "gsi_ms": 30.486,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 590,
+          "scan_ms": 13.073,
+          "gsi_ms": 31.55,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 610,
+          "scan_ms": 10.667,
+          "gsi_ms": 32.563,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 630,
+          "scan_ms": 12.925,
+          "gsi_ms": 19.356,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 650,
+          "scan_ms": 12.917,
+          "gsi_ms": 27.376,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 670,
+          "scan_ms": 13.18,
+          "gsi_ms": 30.95,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 690,
+          "scan_ms": 12.468,
+          "gsi_ms": 4.006,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 710,
+          "scan_ms": 12.871,
+          "gsi_ms": 15.278,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 730,
+          "scan_ms": 33.695,
+          "gsi_ms": 39.513,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 750,
+          "scan_ms": 20.182,
+          "gsi_ms": 40.259,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 770,
+          "scan_ms": 19.817,
+          "gsi_ms": 26.319,
+          "sqlite_matched": true
+        },
+        {
+          "user_id": 790,
+          "scan_ms": 11.536,
+          "gsi_ms": 29.822,
+          "sqlite_matched": true
+        }
+      ],
+      "percentiles_ms": {
+        "full_scan": {
+          "p50": 14.846,
+          "p95": 31.989,
+          "p99": 37.657
+        },
+        "gsi": {
+          "p50": 20.041,
+          "p95": 37.657,
+          "p99": 40.259
+        }
+      }
+    },
+    "live_mutation_sync": {
+      "insert_rpcs": 3,
+      "update_index_col_rpcs": 4,
+      "delete_rpcs": 2,
+      "per_user_sqlite_checks": {
+        "42": true,
+        "99": true,
+        "4167": true
+      },
+      "all_consistent": true
+    },
+    "index_shard_fault": {
+      "killed_index_shard": 1,
+      "rejected_safely": true,
+      "error": "Shard 1 (http://127.0.0.1:38075/gsi/lookup) unavailable: <urlopen error timed out>"
+    }
+  }
+}

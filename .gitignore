@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+/evidence/my-run/
+
+# Publish only the reviewed extracts. Keep signed originals local.
+/report/*
+!/report/public/
+/report/public/*
+!/report/public/report.pdf
+!/report/public/table-4-4.csv
+!/report/public/scale-in.png

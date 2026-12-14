@@ -1,0 +1,2 @@
+WEB UI E2E VERIFICATION: ALL 13 CHECKS PASSED (including empty aggregate)!
+  JOIN=broadcast_right (1437 rows), GSI scan reduction=99.9%, Hotspot skew=3.333x -> 1.167x, Scale 4->5->4 OK

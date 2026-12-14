@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "exp_id": "exp03_hotspot",
+    "timestamp": "2026-12-10T21:55:01+08:00",
+    "command": "python run.py --demo --evidence-dir evidence/recheck",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "fault_config": {
+      "num_shards": 4,
+      "total_requests": 320,
+      "concurrency": 16,
+      "hot_key": "hot_flash_sale_sku_001",
+      "hot_ratio": 0.8,
+      "hot_shard_id": 3,
+      "simulated_work_ms": 4.0
+    },
+    "before_governance": {
+      "total_ops": 320,
+      "total_wall_ms": 1233.11,
+      "throughput_ops_sec": 259.51,
+      "per_shard_ops": [
+        7,
+        19,
+        20,
+        274
+      ],
+      "max_shard_share_pct": 85.62,
+      "skew_ratio_max_over_avg": 3.425,
+      "p50_ms": 66.632,
+      "p95_ms": 80.831,
+      "p99_ms": 85.823,
+      "max_ms": 87.448
+    },
+    "after_governance": {
+      "total_ops": 320,
+      "total_wall_ms": 428.96,
+      "throughput_ops_sec": 745.99,
+      "per_shard_ops": [
+        70,
+        94,
+        79,
+        77
+      ],
+      "max_shard_share_pct": 29.38,
+      "skew_ratio_max_over_avg": 1.175,
+      "p50_ms": 19.223,
+      "p95_ms": 43.019,
+      "p99_ms": 53.477,
+      "max_ms": 62.461
+    },
+    "p99_reduction_pct": 37.69,
+    "throughput_gain_x": 2.87,
+    "salted_fanout_read_verified": true,
+    "acceptance_checks": {
+      "skew_fault_observed": true,
+      "governance_balanced_and_faster": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "exp_id": "exp05_node_fail",
+    "timestamp": "2026-12-10T21:55:13+08:00",
+    "command": "python run.py --demo --evidence-dir evidence/recheck",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "killed_shard": 2,
+    "pre_fault_agg_matched": true,
+    "pre_fault_join": {
+      "matched": true,
+      "dist_row_count": 1600,
+      "sqlite_row_count": 1600,
+      "diff": {}
+    },
+    "pre_fault_aggregate": [
+      {
+        "cnt": 1600,
+        "total_amount": 409067.02
+      }
+    ],
+    "during_fault": {
+      "full_agg_rejected_incomplete": true,
+      "full_agg_error": "Shard 2 (http://127.0.0.1:38001/table/partial_agg) unavailable: <urlopen error timed out>",
+      "cross_shard_join_rejected_incomplete": true,
+      "cross_shard_join_error": "Shard 2 (http://127.0.0.1:38001/table/count) unavailable: <urlopen error timed out>",
+      "healthy_shard_point_read_ok": true,
+      "healthy_point_uid": 1,
+      "healthy_point_shard": 1
+    },
+    "post_recovery_agg_matched": true,
+    "post_reload_join": {
+      "matched": true,
+      "dist_row_count": 1600,
+      "sqlite_row_count": 1600,
+      "diff": {}
+    },
+    "post_reload_aggregate": [
+      {
+        "cnt": 1600,
+        "total_amount": 409067.02
+      }
+    ]
+  }
+}

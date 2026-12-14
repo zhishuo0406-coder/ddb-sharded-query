@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "exp_id": "exp01_correctness",
+    "timestamp": "2026-12-10T21:54:41+08:00",
+    "command": "python run.py --demo --evidence-dir evidence/recheck",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "dataset": {
+      "orders_rows": 4000,
+      "users_rows": 800,
+      "num_shards": 4
+    },
+    "shard_distribution": {
+      "orders": {
+        "0": 951,
+        "1": 1016,
+        "2": 1044,
+        "3": 989
+      },
+      "users": {
+        "0": 194,
+        "1": 199,
+        "2": 206,
+        "3": 201
+      }
+    },
+    "kv_crud_passed": true,
+    "range_pruning": {
+      "queried_shards": [
+        1
+      ],
+      "matched_sqlite": true,
+      "result_rows": 434,
+      "elapsed_ms": 16.872
+    },
+    "partial_aggregation": {
+      "sum_edges": [
+        {
+          "category": "absent",
+          "group_by": null,
+          "actual": [
+            {
+              "total": null,
+              "valid_count": 0
+            }
+          ],
+          "sqlite": [
+            {
+              "total": null,
+              "valid_count": 0
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": "missing",
+          "group_by": null,
+          "actual": [
+            {
+              "total": null,
+              "valid_count": 0
+            }
+          ],
+          "sqlite": [
+            {
+              "total": null,
+              "valid_count": 0
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": "zero",
+          "group_by": null,
+          "actual": [
+            {
+              "total": 0,
+              "valid_count": 1
+            }
+          ],
+          "sqlite": [
+            {
+              "total": 0,
+              "valid_count": 1
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": "cancel",
+          "group_by": null,
+          "actual": [
+            {
+              "total": 0,
+              "valid_count": 2
+            }
+          ],
+          "sqlite": [
+            {
+              "total": 0,
+              "valid_count": 2
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": null,
+          "group_by": null,
+          "actual": [
+            {
+              "total": 0,
+              "valid_count": 3
+            }
+          ],
+          "sqlite": [
+            {
+              "total": 0,
+              "valid_count": 3
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": null,
+          "group_by": "category",
+          "actual": [
+            {
+              "category": "cancel",
+              "total": 0,
+              "valid_count": 2
+            },
+            {
+              "category": "missing",
+              "total": null,
+              "valid_count": 0
+            },
+            {
+              "category": "zero",
+              "total": 0,
+              "valid_count": 1
+            }
+          ],
+          "sqlite": [
+            {
+              "category": "cancel",
+              "total": 0,
+              "valid_count": 2
+            },
+            {
+              "category": "missing",
+              "total": null,
+              "valid_count": 0
+            },
+            {
+              "category": "zero",
+              "total": 0,
+              "valid_count": 1
+            }
+          ],
+          "matched": true
+        },
+        {
+          "category": "absent",
+          "group_by": "category",
+          "actual": [],
+          "sqlite": [],
+          "matched": true
+        }
+      ],
+      "global": {
+        "matched_sqlite": true,
+        "result": [
+          {
+            "order_cnt": 1958,
+            "total_amount": 579026.75,
+            "min_amount": 100.04,
+            "max_amount": 499.87,
+            "avg_amount": 295.72357
+          }
+        ],
+        "pushdown_stats": {
+          "scanned_rows": 4000,
+          "filtered_rows": 1958,
+          "partial_groups_to_coord": 4,
+          "shards_queried": 4
+        },
+        "elapsed_ms": 26.391
+      },
+      "group_by_region": {
+        "matched_sqlite": true,
+        "result": [
+          {
+            "region": "east",
+            "order_cnt": 471,
+            "total_amount": 141634.82,
+            "min_amount": 105.26,
+            "max_amount": 497.51,
+            "avg_amount": 300.71087
+          },
+          {
+            "region": "north",
+            "order_cnt": 490,
+            "total_amount": 145871.82,
+            "min_amount": 100.34,
+            "max_amount": 499.5,
+            "avg_amount": 297.697592
+          },
+          {
+            "region": "south",
+            "order_cnt": 469,
+            "total_amount": 138486.45,
+            "min_amount": 100.83,
+            "max_amount": 498.24,
+            "avg_amount": 295.280277
+          },
+          {
+            "region": "west",
+            "order_cnt": 528,
+            "total_amount": 153033.66,
+            "min_amount": 100.04,
+            "max_amount": 499.87,
+            "avg_amount": 289.836477
+          }
+        ],
+        "pushdown_stats": {
+          "scanned_rows": 4000,
+          "filtered_rows": 1958,
+          "partial_groups_to_coord": 16,
+          "shards_queried": 4
+        },
+        "elapsed_ms": 15.142
+      }
+    },
+    "same_dataset_join_comparison": [
+      {
+        "requested_strategy": "colocated",
+        "executed_strategy": "colocated",
+        "estimated_inter_shard_rows": 0.0,
+        "actual_inter_shard_rows": 0,
+        "actual_inter_shard_bytes": 0,
+        "result_rows": 1470,
+        "rpc_count": 12,
+        "elapsed_ms": 34.108,
+        "sqlite_matched": true,
+        "sqlite_row_count": 1470
+      },
+      {
+        "requested_strategy": "broadcast",
+        "executed_strategy": "broadcast_right",
+        "estimated_inter_shard_rows": 1437.0,
+        "actual_inter_shard_rows": 1437,
+        "actual_inter_shard_bytes": 83607,
+        "result_rows": 1470,
+        "rpc_count": 28,
+        "elapsed_ms": 111.6,
+        "sqlite_matched": true,
+        "sqlite_row_count": 1470
+      },
+      {
+        "requested_strategy": "repartition",
+        "executed_strategy": "repartition",
+        "estimated_inter_shard_rows": 2184.75,
+        "actual_inter_shard_rows": 2171,
+        "actual_inter_shard_bytes": 166309,
+        "result_rows": 1470,
+        "rpc_count": 44,
+        "elapsed_ms": 140.042,
+        "sqlite_matched": true,
+        "sqlite_row_count": 1470
+      }
+    ],
+    "non_colocated_auto_plan": {
+      "plan": {
+        "strategy": "broadcast_right",
+        "estimated_inter_shard_rows": 1437.0,
+        "left_rows": 2434,
+        "right_rows": 479,
+        "num_shards": 4,
+        "colocated_eligible": false,
+        "candidate_costs": {
+          "broadcast_right": 1437.0,
+          "broadcast_left": 7302.0,
+          "repartition": 2184.75
+        },
+        "theoretical_flip_small_rows": 811.3333333333334,
+        "reason": "非共置连接，按最小跨分片传输行数选择 broadcast_right（预估 1437.0 行；广播/重分区理论翻转点 |S|*=811.3 行）"
+      },
+      "metrics": {
+        "inter_shard_rows": 1437,
+        "inter_shard_bytes": 83607,
+        "result_rows_to_coord": 1470,
+        "result_bytes_to_coord": 390728,
+        "rpc_count": 28,
+        "elapsed_ms": 82.695
+      },
+      "sqlite_matched": true
+    }
+  }
+}

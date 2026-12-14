@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "exp_id": "exp04_flip",
+    "timestamp": "2026-12-10T20:45:53+08:00",
+    "command": "python run.py --demo",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "num_shards": 4,
+    "large_rows": 6000,
+    "theoretical_flip_small_rows": 2000.0,
+    "empirical_interpolated_flip_rows": 2005.5,
+    "empirical_flip_bracket": [
+      2000,
+      2400
+    ],
+    "flip_relative_error_pct": 0.27,
+    "planner_auto_flip_verified": true,
+    "sqlite_spot_check_at_flip": true,
+    "sweep_points": [
+      {
+        "small_rows": 400,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 1200,
+        "broadcast_theory_rows": 1200.0,
+        "broadcast_elapsed_ms": 78.925,
+        "repartition_actual_rows": 4796,
+        "repartition_theory_rows": 4800.0,
+        "repartition_elapsed_ms": 120.992,
+        "auto_chosen_strategy": "broadcast_right",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "broadcast"
+      },
+      {
+        "small_rows": 800,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 2400,
+        "broadcast_theory_rows": 2400.0,
+        "broadcast_elapsed_ms": 63.197,
+        "repartition_actual_rows": 5082,
+        "repartition_theory_rows": 5100.0,
+        "repartition_elapsed_ms": 125.491,
+        "auto_chosen_strategy": "broadcast_right",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "broadcast"
+      },
+      {
+        "small_rows": 1200,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 3600,
+        "broadcast_theory_rows": 3600.0,
+        "broadcast_elapsed_ms": 81.64,
+        "repartition_actual_rows": 5390,
+        "repartition_theory_rows": 5400.0,
+        "repartition_elapsed_ms": 113.445,
+        "auto_chosen_strategy": "broadcast_right",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "broadcast"
+      },
+      {
+        "small_rows": 1600,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 4800,
+        "broadcast_theory_rows": 4800.0,
+        "broadcast_elapsed_ms": 70.687,
+        "repartition_actual_rows": 5743,
+        "repartition_theory_rows": 5700.0,
+        "repartition_elapsed_ms": 122.272,
+        "auto_chosen_strategy": "broadcast_right",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "broadcast"
+      },
+      {
+        "small_rows": 2000,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 6000,
+        "broadcast_theory_rows": 6000.0,
+        "broadcast_elapsed_ms": 79.314,
+        "repartition_actual_rows": 6013,
+        "repartition_theory_rows": 6000.0,
+        "repartition_elapsed_ms": 126.799,
+        "auto_chosen_strategy": "broadcast_right",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "broadcast"
+      },
+      {
+        "small_rows": 2400,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 7200,
+        "broadcast_theory_rows": 7200.0,
+        "broadcast_elapsed_ms": 72.538,
+        "repartition_actual_rows": 6272,
+        "repartition_theory_rows": 6300.0,
+        "repartition_elapsed_ms": 117.117,
+        "auto_chosen_strategy": "repartition",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "repartition"
+      },
+      {
+        "small_rows": 3000,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 9000,
+        "broadcast_theory_rows": 9000.0,
+        "broadcast_elapsed_ms": 90.246,
+        "repartition_actual_rows": 6734,
+        "repartition_theory_rows": 6750.0,
+        "repartition_elapsed_ms": 147.261,
+        "auto_chosen_strategy": "repartition",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "repartition"
+      },
+      {
+        "small_rows": 4000,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 12000,
+        "broadcast_theory_rows": 12000.0,
+        "broadcast_elapsed_ms": 96.392,
+        "repartition_actual_rows": 7480,
+        "repartition_theory_rows": 7500.0,
+        "repartition_elapsed_ms": 150.316,
+        "auto_chosen_strategy": "repartition",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "repartition"
+      },
+      {
+        "small_rows": 5000,
+        "large_rows": 6000,
+        "broadcast_actual_rows": 15000,
+        "broadcast_theory_rows": 15000.0,
+        "broadcast_elapsed_ms": 106.849,
+        "repartition_actual_rows": 8241,
+        "repartition_theory_rows": 8250.0,
+        "repartition_elapsed_ms": 139.552,
+        "auto_chosen_strategy": "repartition",
+        "result_count_equal": true,
+        "actual_winner_by_rows": "repartition"
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "exp_id": "exp02_reshard",
+    "timestamp": "2026-12-10T20:45:49+08:00",
+    "command": "python run.py --demo",
+    "seed": 2026,
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "passed": true,
+    "num_keys": 12000,
+    "transition_3_to_4": {
+      "hash": {
+        "total_keys": 12000,
+        "moved_keys": 8982,
+        "migration_ratio": 0.7485,
+        "new_shard_counts": [
+          2999,
+          3019,
+          3044,
+          2938
+        ],
+        "balance_cv": 0.0131,
+        "theoretical_ratio": 0.75,
+        "abs_error": 0.0015
+      },
+      "range": {
+        "total_keys": 12000,
+        "moved_keys": 6001,
+        "migration_ratio": 0.500083,
+        "new_shard_counts": [
+          2999,
+          3000,
+          3000,
+          3001
+        ],
+        "balance_cv": 0.0002
+      },
+      "consistent_hash": {
+        "total_keys": 12000,
+        "moved_keys": 3114,
+        "migration_ratio": 0.2595,
+        "new_shard_counts": [
+          3037,
+          2863,
+          2986,
+          3114
+        ],
+        "balance_cv": 0.0304,
+        "theoretical_ratio": 0.25,
+        "abs_error": 0.0095
+      }
+    },
+    "scaling_series": [
+      {
+        "transition": "2->3",
+        "n_new": 3,
+        "hash_measured": 0.67025,
+        "hash_theory": 0.666667,
+        "consistent_hash_measured": 0.347917,
+        "consistent_hash_theory": 0.333333
+      },
+      {
+        "transition": "3->4",
+        "n_new": 4,
+        "hash_measured": 0.7485,
+        "hash_theory": 0.75,
+        "consistent_hash_measured": 0.2595,
+        "consistent_hash_theory": 0.25
+      },
+      {
+        "transition": "4->5",
+        "n_new": 5,
+        "hash_measured": 0.794,
+        "hash_theory": 0.8,
+        "consistent_hash_measured": 0.195667,
+        "consistent_hash_theory": 0.2
+      },
+      {
+        "transition": "5->6",
+        "n_new": 6,
+        "hash_measured": 0.828833,
+        "hash_theory": 0.833333,
+        "consistent_hash_measured": 0.16425,
+        "consistent_hash_theory": 0.166667
+      }
+    ],
+    "live_cluster_migration": {
+      "sample_rows": 2000,
+      "moved_rows": 1493,
+      "moved_ratio": 0.7465,
+      "new_cluster_distribution": {
+        "0": 505,
+        "1": 531,
+        "2": 487,
+        "3": 477
+      },
+      "zero_data_loss": true
+    }
+  }
+}
